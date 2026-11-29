@@ -66,7 +66,7 @@ const migrar = async () => {
             )
         `);
 
-        // 5. Tabla ventas (quinta entidad)
+        // 5. Tabla ventas
         await connection.query(`
             CREATE TABLE IF NOT EXISTS ventas (
                 id INT AUTO_INCREMENT PRIMARY KEY,
@@ -80,7 +80,52 @@ const migrar = async () => {
             )
         `);
 
-        console.log('Las 5 tablas fueron creadas correctamente.');
+        // 6. Tabla mantenimientos (sexta entidad)
+        await connection.query(`
+            CREATE TABLE IF NOT EXISTS mantenimientos (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                equipoId INT NOT NULL,
+                clienteId INT NOT NULL,
+                descripcion TEXT NOT NULL,
+                costo DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
+                estado ENUM('pendiente', 'en_proceso', 'completado') NOT NULL DEFAULT 'pendiente',
+                fecha_ingreso TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (equipoId) REFERENCES equipos(id) ON DELETE CASCADE,
+                FOREIGN KEY (clienteId) REFERENCES clientes(id) ON DELETE CASCADE
+            )
+        `);
+
+        // 7. Tabla garantias (séptima entidad)
+        await connection.query(`
+            CREATE TABLE IF NOT EXISTS garantias (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                ventaId INT NOT NULL,
+                equipoId INT NOT NULL,
+                meses_cobertura INT NOT NULL DEFAULT 12,
+                fecha_vencimiento DATE NOT NULL,
+                estado ENUM('activa', 'vencida', 'reclamada') NOT NULL DEFAULT 'activa',
+                observaciones VARCHAR(255) NULL,
+                FOREIGN KEY (ventaId) REFERENCES ventas(id) ON DELETE CASCADE,
+                FOREIGN KEY (equipoId) REFERENCES equipos(id) ON DELETE CASCADE
+            )
+        `);
+
+        // 8. Tabla devoluciones (octava entidad)
+        await connection.query(`
+            CREATE TABLE IF NOT EXISTS devoluciones (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                ventaId INT NOT NULL,
+                equipoId INT NOT NULL,
+                motivo VARCHAR(255) NOT NULL,
+                monto_reembolso DECIMAL(10, 2) NOT NULL,
+                estado ENUM('pendiente', 'aprobada', 'rechazada') NOT NULL DEFAULT 'pendiente',
+                fecha_solicitud TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (ventaId) REFERENCES ventas(id) ON DELETE CASCADE,
+                FOREIGN KEY (equipoId) REFERENCES equipos(id) ON DELETE CASCADE
+            )
+        `);
+
+        console.log('Las 8 tablas fueron creadas correctamente.');
 
         // Usuarios iniciales por defecto
         const [users] = await connection.query('SELECT id FROM usuarios LIMIT 1');
