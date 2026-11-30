@@ -15,6 +15,9 @@
                 <a class="nav-link" href="/vista/proveedores">Proveedores</a>
                 <a class="nav-link" href="/vista/clientes">Clientes</a>
                 <a class="nav-link" href="/vista/ventas">Ventas</a>
+                <a class="nav-link" href="/vista/mantenimientos">Mantenimientos</a>
+                <a class="nav-link" href="/vista/garantias">Garantías</a>
+                <a class="nav-link" href="/vista/devoluciones">Devoluciones</a>
                 <a class="btn btn-outline-light btn-sm ms-2" href="/vista/login">Iniciar Sesión</a>
             </div>
         </div>
@@ -23,9 +26,39 @@
     <div class="container">
         <div class="p-5 mb-4 bg-white rounded-3 shadow-sm">
             <h1 class="display-6 fw-bold">Panel Principal - TecnoStore</h1>
-            <p class="col-md-8 fs-5 text-muted">Gestión de inventario, proveedores, clientes y ventas con autenticación JWT y control de acceso por roles.</p>
+            <p class="col-md-9 fs-5 text-muted">Gestión integral de inventario, proveedores, clientes, ventas, mantenimientos, garantías y devoluciones con autenticación JWT y control de acceso por roles.</p>
             <a href="/vista/equipos" class="btn btn-primary">Ver Catálogo Público</a>
             <a href="/vista/login" class="btn btn-outline-secondary ms-2">Acceso al Sistema</a>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Mantenimientos</h5>
+                        <p class="card-text text-muted">Registro y seguimiento técnico de equipos ingresados por clientes.</p>
+                        <a href="/vista/mantenimientos" class="btn btn-outline-primary btn-sm">Ir a Mantenimientos</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Garantías</h5>
+                        <p class="card-text text-muted">Control de cobertura, fechas de vencimiento y estados de garantía por venta.</p>
+                        <a href="/vista/garantias" class="btn btn-outline-primary btn-sm">Ir a Garantías</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Devoluciones</h5>
+                        <p class="card-text text-muted">Gestión de solicitudes de devolución, motivos y montos de reembolso.</p>
+                        <a href="/vista/devoluciones" class="btn btn-outline-primary btn-sm">Ir a Devoluciones</a>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </body>

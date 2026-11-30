@@ -11,6 +11,9 @@ import proveedoresRouter from './routes/proveedores.routes.js';
 import equiposRouter from './routes/equipos.routes.js';
 import clientesRouter from './routes/clientes.routes.js';
 import ventasRouter from './routes/ventas.routes.js';
+import mantenimientosRouter from './routes/mantenimientos.routes.js';
+import garantiasRouter from './routes/garantias.routes.js';
+import devolucionesRouter from './routes/devoluciones.routes.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -38,6 +41,9 @@ app.get('/vista/equipos', (req, res) => res.render('modulo', { titulo: 'Equipos'
 app.get('/vista/proveedores', (req, res) => res.render('modulo', { titulo: 'Proveedores', endpoint: '/api/proveedores' }));
 app.get('/vista/clientes', (req, res) => res.render('modulo', { titulo: 'Clientes', endpoint: '/api/clientes' }));
 app.get('/vista/ventas', (req, res) => res.render('modulo', { titulo: 'Ventas', endpoint: '/api/ventas' }));
+app.get('/vista/mantenimientos', (req, res) => res.render('modulo', { titulo: 'Mantenimientos', endpoint: '/api/mantenimientos' }));
+app.get('/vista/garantias', (req, res) => res.render('modulo', { titulo: 'Garantías', endpoint: '/api/garantias' }));
+app.get('/vista/devoluciones', (req, res) => res.render('modulo', { titulo: 'Devoluciones', endpoint: '/api/devoluciones' }));
 
 // Rutas de API REST
 app.use('/api/auth', authRouter);
@@ -45,6 +51,9 @@ app.use('/api/proveedores', proveedoresRouter);
 app.use('/api/equipos', equiposRouter);
 app.use('/api/clientes', clientesRouter);
 app.use('/api/ventas', ventasRouter);
+app.use('/api/mantenimientos', mantenimientosRouter);
+app.use('/api/garantias', garantiasRouter);
+app.use('/api/devoluciones', devolucionesRouter);
 
 // Capturar ruta no encontrada (404)
 app.use(function(req, res, next) {
