@@ -3,12 +3,12 @@
 ==================================================
 
 DESCRIPCIÓN:
-Backend y vistas web para el proyecto "Tecno Store" desarrollado con Node.js, Express, EJS y MySQL. Maneja las operaciones CRUD (Crear, Leer, Actualizar, Eliminar) para cinco entidades utilizando variables de entorno (.env), promesas, autenticación mediante JSON Web Tokens (JWT), cifrado de contraseñas con bcrypt y control de acceso por roles.
+Backend y vistas web para el proyecto "Tecno Store" desarrollado con Node.js, Express, EJS y MySQL. Maneja las operaciones CRUD (Crear, Leer, Actualizar, Eliminar) para ocho entidades utilizando variables de entorno (.env), promesas, autenticación mediante JSON Web Tokens (JWT), cifrado de contraseñas con bcrypt y control de acceso por roles.
 
-Integrantes:
-- Miguel Pérez
-- Leanis Lizarzado
-- Marck González
+Integrantes y GitHub:
+- Miguel Pérez (@miguelalejandroperez06)
+- Leanis Lizarzado (@leanisnuevo)
+- Marck González (@marckgonzalez-dev)
 
 ENTIDADES:
 1. Usuarios
@@ -16,11 +16,14 @@ ENTIDADES:
 3. Equipos
 4. Clientes
 5. Ventas
+6. Mantenimientos
+7. Garantías
+8. Devoluciones
 
 --------------------------------------------------
 1. REQUISITOS
 --------------------------------------------------
-- Node.js instalado
+- Node.js instalado (v18 LTS o superior)
 - XAMPP / MySQL corriendo
 
 --------------------------------------------------
@@ -28,6 +31,7 @@ ENTIDADES:
 --------------------------------------------------
 1. Clonar el repositorio:
    git clone https://github.com/miguelalejandroperez06/miguel-perez-examen.git
+   cd miguel-perez-examen
 
 2. Instalar las dependencias de Node:
    npm install
@@ -44,7 +48,7 @@ ENTIDADES:
    JWT_EXPIRES=2h
 
 4. Ejecutar la migración de la Base de Datos:
-   Para crear automáticamente la base de datos `tecno_store`, las 5 tablas con sus relaciones y los usuarios iniciales con contraseñas cifradas, correr:
+   Para crear automáticamente la base de datos `tecno_store`, las 8 tablas con sus relaciones y los usuarios iniciales con contraseñas cifradas, correr:
    npm run migrate
 
    Usuarios creados por defecto en la migración:
@@ -60,13 +64,16 @@ Servidor activo en: http://localhost:3000
 3. RUTAS DE LA API (ENDPOINTS) Y VISTAS
 --------------------------------------------------
 
-VISTAS WEB (EJS + Bootstrap 5):
+VISTAS WEB (EJS + Bootstrap 5 con CRUD completo):
 - GET    /                         -> Página principal
 - GET    /vista/login              -> Formulario de inicio de sesión
-- GET    /vista/equipos            -> Vista de equipos
-- GET    /vista/proveedores        -> Vista de proveedores
-- GET    /vista/clientes           -> Vista de clientes
-- GET    /vista/ventas             -> Vista de ventas
+- GET    /vista/equipos            -> Gestión de equipos
+- GET    /vista/proveedores        -> Gestión de proveedores
+- GET    /vista/clientes           -> Gestión de clientes
+- GET    /vista/ventas             -> Gestión de ventas
+- GET    /vista/mantenimientos     -> Gestión de mantenimientos
+- GET    /vista/garantias          -> Gestión de garantías
+- GET    /vista/devoluciones       -> Gestión de devoluciones
 
 AUTENTICACIÓN Y USUARIOS:
 - POST   /api/auth/registro        -> Registrar nuevo usuario (Público)
@@ -86,7 +93,7 @@ EQUIPOS:
 - GET    /api/equipos/proveedor/:id -> Obtener equipos de un proveedor (Público)
 - POST   /api/equipos              -> Crear un equipo (Roles: admin, empleado)
 - PUT    /api/equipos/:id          -> Editar un equipo (Roles: admin, empleado)
-- DELETE /api/equipos/:id          -> Eliminar un equipo (Solo rol: admin)
+- DELETE /api/equipos/:id         -> Eliminar un equipo (Solo rol: admin)
 
 CLIENTES:
 - GET    /api/clientes             -> Obtener todos los clientes (Requiere Token)
@@ -100,6 +107,27 @@ VENTAS:
 - GET    /api/ventas/:id           -> Obtener una venta por ID (Requiere Token)
 - POST   /api/ventas               -> Registrar una venta (Roles: admin, empleado)
 - DELETE /api/ventas/:id           -> Eliminar una venta (Solo rol: admin)
+
+MANTENIMIENTOS:
+- GET    /api/mantenimientos       -> Obtener todos los mantenimientos (Público)
+- GET    /api/mantenimientos/:id   -> Obtener un mantenimiento por ID (Público)
+- POST   /api/mantenimientos       -> Registrar un mantenimiento (Roles: admin, empleado)
+- PUT    /api/mantenimientos/:id   -> Editar un mantenimiento (Roles: admin, empleado)
+- DELETE /api/mantenimientos/:id   -> Eliminar un mantenimiento (Solo rol: admin)
+
+GARANTÍAS:
+- GET    /api/garantias            -> Obtener todas las garantías (Público)
+- GET    /api/garantias/:id        -> Obtener una garantía por ID (Público)
+- POST   /api/garantias            -> Registrar una garantía (Roles: admin, empleado)
+- PUT    /api/garantias/:id        -> Editar una garantía (Roles: admin, empleado)
+- DELETE /api/garantias/:id        -> Eliminar una garantía (Solo rol: admin)
+
+DEVOLUCIONES:
+- GET    /api/devoluciones         -> Obtener todas las devoluciones (Público)
+- GET    /api/devoluciones/:id     -> Obtener una devolución por ID (Público)
+- POST   /api/devoluciones         -> Registrar una devolución (Roles: admin, empleado)
+- PUT    /api/devoluciones/:id     -> Editar una devolución (Roles: admin, empleado)
+- DELETE /api/devoluciones/:id     -> Eliminar una devolución (Solo rol: admin)
 
 ==================================================
 
