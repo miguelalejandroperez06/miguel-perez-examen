@@ -8,7 +8,7 @@ Backend y vistas web para el proyecto "Tecno Store" desarrollado con Node.js, Ex
 Integrantes y GitHub:
 - Miguel Pérez (@miguelalejandroperez06)
 - Leanis Lizarzado (@leanisnuevo)
-- Marck González (@marckgonzalez-dev)
+- Marck González (@Magno4222)
 
 ENTIDADES:
 1. Usuarios
