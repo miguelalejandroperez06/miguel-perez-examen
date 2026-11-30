@@ -18,7 +18,7 @@
                 <a class="nav-link" href="/vista/mantenimientos">Mantenimientos</a>
                 <a class="nav-link" href="/vista/garantias">Garantías</a>
                 <a class="nav-link" href="/vista/devoluciones">Devoluciones</a>
-                <a class="btn btn-outline-light btn-sm ms-lg-2 text-nowrap" href="/vista/login">Iniciar Sesión</a>
+                <a id="btnAuth" class="btn btn-outline-light btn-sm ms-lg-2 text-nowrap" href="/vista/login">Iniciar Sesión</a>
             </div>
         </div>
     </nav>
@@ -28,7 +28,7 @@
             <h1 class="display-6 fw-bold">Panel Principal - TecnoStore</h1>
             <p class="col-md-9 fs-5 text-muted">Gestión integral de inventario, proveedores, clientes, ventas, mantenimientos, garantías y devoluciones con autenticación JWT y control de acceso por roles.</p>
             <a href="/vista/equipos" class="btn btn-primary">Ver Catálogo Público</a>
-            <a href="/vista/login" class="btn btn-outline-secondary ms-2">Acceso al Sistema</a>
+            <a id="btnAcceso" href="/vista/login" class="btn btn-outline-secondary ms-2">Acceso al Sistema</a>
         </div>
 
         <div class="row g-3">
@@ -61,5 +61,27 @@
             </div>
         </div>
     </div>
+
+    <script>
+        const token = localStorage.getItem('token');
+        const rol = localStorage.getItem('rol');
+
+        if (token && rol) {
+            const btnAuth = document.getElementById('btnAuth');
+            btnAuth.textContent = `Cerrar Sesión (${rol})`;
+            btnAuth.className = 'btn btn-outline-danger btn-sm ms-lg-2 text-nowrap';
+            btnAuth.href = '#';
+            btnAuth.onclick = (e) => {
+                e.preventDefault();
+                localStorage.removeItem('token');
+                localStorage.removeItem('rol');
+                window.location.reload();
+            };
+
+            const btnAcceso = document.getElementById('btnAcceso');
+            btnAcceso.textContent = 'Gestionar Mantenimientos';
+            btnAcceso.href = '/vista/mantenimientos';
+        }
+    </script>
 </body>
 </html>
